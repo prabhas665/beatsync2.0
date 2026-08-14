@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beat Sync — Listen Together, Feel Together</title>
+  <meta name="description" content="Beat Sync lets you listen to music in perfect sync with friends. Create a room, share the code, vibe together in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+  <!-- ─── Canvas for particles ─────────────────────────────────────────────── -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ─── Gradient blobs ───────────────────────────────────────────────────── -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- ─── Navigation ───────────────────────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 10 Q10 7 12 10 Q14 13 16 10 Q18 7 20 10" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M8 14 Q10 11 12 14 Q14 17 16 14 Q18 11 20 14" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+          <path d="M8 18 Q10 15 12 18 Q14 21 16 18 Q18 15 20 18" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="nav-name">Beat Sync</span>
+    </div>
+    <div class="nav-badge">Real-time Music Sync</div>
+  </nav>
+
+  <!-- ─── Hero Section ─────────────────────────────────────────────────────── -->
+  <main class="hero">
+    <!-- Floating music notes -->
+    <div class="music-notes" aria-hidden="true">
+      <span class="note note-1">♩</span>
+      <span class="note note-2">♪</span>
+      <span class="note note-3">♫</span>
+      <span class="note note-4">♬</span>
+      <span class="note note-5">♩</span>
+      <span class="note note-6">♪</span>
+    </div>
+
+    <!-- Mouse glow effect -->
+    <div class="mouse-glow" id="mouse-glow"></div>
+
+    <div class="hero-content">
+      <!-- Badge -->
+      <div class="hero-badge" data-animate="fade-up">
+        <span class="badge-dot"></span>
+        <span>Real-time synchronized listening</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero-title" data-animate="fade-up" data-delay="100">
+        Listen Together.<br/>
+        <span class="gradient-text">Feel Together.</span>
+      </h1>
+
+      <!-- Sub -->
+      <p class="hero-subtitle" data-animate="fade-up" data-delay="200">
+        Create a room, share the code — everyone hears the same beat<br class="desktop-only"/>
+        at the exact same moment. No accounts, no friction, just music.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-actions" data-animate="fade-up" data-delay="300">
+        <button class="btn btn-primary" id="create-room-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Create Room
+        </button>
+        <button class="btn btn-secondary" id="join-room-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          Join Room
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats" data-animate="fade-up" data-delay="400">
+        <div class="stat">
+          <span class="stat-value">10</span>
+          <span class="stat-label">Max listeners</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">&lt;50ms</span>
+          <span class="stat-label">Sync latency</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Sign-ups needed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visualizer preview -->
+    <div class="hero-visual" data-animate="fade-up" data-delay="200">
+      <div class="player-preview">
+        <div class="preview-card">
+          <div class="preview-header">
+            <div class="preview-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="preview-tag">Live Room</span>
+          </div>
+          <div class="preview-visualizer">
+            <div class="vis-bar" style="--h:40%"></div>
+            <div class="vis-bar" style="--h:70%"></div>
+            <div class="vis-bar" style="--h:55%"></div>
+            <div class="vis-bar" style="--h:85%"></div>
+            <div class="vis-bar" style="--h:45%"></div>
+            <div class="vis-bar" style="--h:65%"></div>
+            <div class="vis-bar" style="--h:75%"></div>
+            <div class="vis-bar" style="--h:50%"></div>
+            <div class="vis-bar" style="--h:90%"></div>
+            <div class="vis-bar" style="--h:60%"></div>
+            <div class="vis-bar" style="--h:35%"></div>
+            <div class="vis-bar" style="--h:80%"></div>
+            <div class="vis-bar" style="--h:55%"></div>
+            <div class="vis-bar" style="--h:70%"></div>
+            <div class="vis-bar" style="--h:45%"></div>
+            <div class="vis-bar" style="--h:65%"></div>
+          </div>
+          <div class="preview-track">
+            <div class="preview-album">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+                <path d="M12 9v-6"/><path d="M12 15v6"/>
+              </svg>
+            </div>
+            <div class="preview-info">
+              <div class="preview-song">Your Favorite Song</div>
+              <div class="preview-artist">Any Artist</div>
+            </div>
+            <div class="preview-status">
+              <span class="live-dot"></span> LIVE
+            </div>
+          </div>
+          <div class="preview-progress">
+            <div class="progress-bar-preview">
+              <div class="progress-fill-preview" style="width:42%"></div>
+            </div>
+            <div class="preview-times"><span>1:23</span><span>3:18</span></div>
+          </div>
+          <div class="preview-users">
+            <div class="user-avatars">
+              <div class="avatar-chip" style="background:#6366f1">A</div>
+              <div class="avatar-chip" style="background:#8b5cf6">B</div>
+              <div class="avatar-chip" style="background:#ec4899">C</div>
+              <div class="avatar-chip plus">+4</div>
+            </div>
+            <span class="preview-count">7 listening</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── Modal: Create Room ─────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="create-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+      <button class="modal-close" id="create-modal-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal-icon create-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="create-modal-title">Create a Room</h2>
+      <p class="modal-subtitle">You'll become the host and control playback</p>
+      <form id="create-room-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="create-username">Your Name</label>
+          <input class="form-input" id="create-username" type="text" placeholder="Enter your display name" maxlength="20" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Room Code</label>
+          <div class="room-code-display" id="generated-code">
+            <span class="code-text" id="code-text">------</span>
+            <button type="button" class="btn-refresh" id="refresh-code" aria-label="Generate new code">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </button>
+          </div>
+          <p class="form-hint">Share this code with friends to let them join</p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="create-submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          Create Room &amp; Start Hosting
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── Modal: Join Room ──────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="join-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+      <button class="modal-close" id="join-modal-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal-icon join-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="join-modal-title">Join a Room</h2>
+      <p class="modal-subtitle">Enter a room code shared by the host</p>
+      <form id="join-room-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="join-username">Your Name</label>
+          <input class="form-input" id="join-username" type="text" placeholder="Enter your display name" maxlength="20" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="join-code">Room Code</label>
+          <input class="form-input input-code" id="join-code" type="text" placeholder="e.g. AB12CD" maxlength="6" autocomplete="off" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="join-submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          Join Room
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── Toast Container ───────────────────────────────────────────────────── -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

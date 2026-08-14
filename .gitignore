@@ -1,0 +1,24 @@
+# Dependencies
+server/node_modules/
+node_modules/
+
+# Secrets / environment
+.env
+server/.env
+.env.local
+*.local
+
+# Runtime artifacts
+server/uploads/
+server/logs/
+*.log
+
+# Large media binaries (served locally at runtime, not committed)
+songs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
