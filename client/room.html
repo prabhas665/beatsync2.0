@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +8,12 @@
   <meta name="description" content="Beat Sync live music room — listen together in real time." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/room.css" />
 </head>
+
 <body class="room-body">
   <!-- Background -->
   <div class="room-bg">
@@ -24,13 +27,15 @@
       <div class="nav-brand">
         <div class="nav-logo small">
           <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
-            <rect width="28" height="28" rx="8" fill="url(#logoGradRoom)"/>
-            <path d="M8 10 Q10 7 12 10 Q14 13 16 10 Q18 7 20 10" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
-            <path d="M8 14 Q10 11 12 14 Q14 17 16 14 Q18 11 20 14" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <rect width="28" height="28" rx="8" fill="url(#logoGradRoom)" />
+            <path d="M8 10 Q10 7 12 10 Q14 13 16 10 Q18 7 20 10" stroke="white" stroke-width="2" stroke-linecap="round"
+              fill="none" />
+            <path d="M8 14 Q10 11 12 14 Q14 17 16 14 Q18 11 20 14" stroke="white" stroke-width="2"
+              stroke-linecap="round" fill="none" opacity="0.7" />
             <defs>
               <linearGradient id="logoGradRoom" x1="0" y1="0" x2="28" y2="28">
-                <stop offset="0%" stop-color="#6366f1"/>
-                <stop offset="100%" stop-color="#a855f7"/>
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#a855f7" />
               </linearGradient>
             </defs>
           </svg>
@@ -43,30 +48,37 @@
         <span class="room-code-label">Room</span>
         <span class="room-code-value" id="header-code-text">------</span>
         <button class="copy-code-btn" id="copy-code-btn" aria-label="Copy room code" title="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
           </svg>
         </button>
       </div>
     </div>
     <div class="room-header-right" style="display:flex; gap:8px;">
-      <button class="btn btn-secondary" id="toggle-sidebar-btn" style="padding: 8px; border-radius: var(--radius-md);" title="Toggle Chat / Activity">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <button class="btn btn-secondary" id="toggle-sidebar-btn" style="padding: 8px; border-radius: var(--radius-md);"
+        title="Toggle Chat / Activity">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
       </button>
-      <button class="btn btn-secondary" id="inspect-state-btn" style="padding: 8px 14px; font-size: 0.85rem;" title="Inspect Live Server State (College Evaluation)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;">
-          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      <button class="btn btn-secondary" id="inspect-state-btn" style="padding: 8px 14px; font-size: 0.85rem;"
+        title="Inspect Live Server State (College Evaluation)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
         </svg>
         Inspect State
       </button>
       <button class="btn btn-danger-sm" id="leave-room-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-          <polyline points="16 17 21 12 16 7"/>
-          <line x1="21" y1="12" x2="9" y2="12"/>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
         </svg>
         Leave
       </button>
@@ -82,8 +94,10 @@
       <!-- Room Info Card -->
       <div class="panel-card room-info-card">
         <div class="card-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18" />
           </svg>
           Room Info
         </div>
@@ -105,11 +119,12 @@
       <!-- Users Card -->
       <div class="panel-card users-card">
         <div class="card-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
           </svg>
           Listeners
           <span class="user-count-badge" id="user-count">1</span>
@@ -130,13 +145,17 @@
         </div>
 
         <!-- Centered Album Art Cover -->
-        <div class="album-art-container" style="display: flex; justify-content: center; margin: var(--space-4) 0 var(--space-5) 0;">
+        <div class="album-art-container"
+          style="display: flex; justify-content: center; margin: var(--space-4) 0 var(--space-5) 0;">
           <div class="album-art" id="album-art">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
-              <circle cx="12" cy="12" r="10"/>
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M12 9V3"/><path d="M12 21v-6"/>
-              <path d="M9 12H3"/><path d="M21 12h-6"/>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 9V3" />
+              <path d="M12 21v-6" />
+              <path d="M9 12H3" />
+              <path d="M21 12h-6" />
             </svg>
           </div>
         </div>
@@ -150,7 +169,8 @@
         <!-- Progress -->
         <div class="player-progress">
           <span class="time-current" id="time-current">0:00</span>
-          <div class="progress-bar" id="progress-bar" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="progress-bar" id="progress-bar" role="slider" aria-label="Playback progress" aria-valuemin="0"
+            aria-valuemax="100" aria-valuenow="0" tabindex="0">
             <div class="progress-bg">
               <div class="progress-fill" id="progress-fill" style="width:0%"></div>
               <div class="progress-thumb" id="progress-thumb"></div>
@@ -162,24 +182,30 @@
         <!-- Controls -->
         <div class="player-controls">
           <button class="ctrl-btn skip-btn" id="restart-btn" aria-label="Restart" title="Restart">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="19 20 9 12 19 4 19 20" />
+              <line x1="5" y1="19" x2="5" y2="5" />
             </svg>
           </button>
-          <div class="play-btn-container" style="position: relative; display: flex; align-items: center; justify-content: center; z-index: 1;">
+          <div class="play-btn-container"
+            style="position: relative; display: flex; align-items: center; justify-content: center; z-index: 1;">
             <div class="play-btn-pulse" id="play-btn-pulse"></div>
             <button class="ctrl-btn play-btn" id="play-pause-btn" aria-label="Play" disabled>
               <svg class="icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="5 3 19 12 5 21 5 3"/>
+                <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
               <svg class="icon-pause hidden" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+                <rect x="6" y="4" width="4" height="16" />
+                <rect x="14" y="4" width="4" height="16" />
               </svg>
             </button>
           </div>
           <button class="ctrl-btn skip-btn" id="forward-btn" aria-label="Forward 10s" title="Skip 10s">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4" />
+              <line x1="19" y1="5" x2="19" y2="19" />
             </svg>
           </button>
         </div>
@@ -187,17 +213,21 @@
         <!-- Volume -->
         <div class="volume-row">
           <button class="vol-icon-btn" id="mute-btn" aria-label="Mute/Unmute">
-            <svg class="icon-vol-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <svg class="icon-vol-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
             </svg>
-            <svg class="icon-vol-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+            <svg class="icon-vol-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
             </svg>
           </button>
-          <input class="volume-slider" id="volume-slider" type="range" min="0" max="100" value="80" aria-label="Volume" />
+          <input class="volume-slider" id="volume-slider" type="range" min="0" max="100" value="80"
+            aria-label="Volume" />
           <span class="vol-value" id="vol-value">80%</span>
         </div>
 
@@ -207,10 +237,11 @@
             <input type="file" id="audio-file-input" accept="audio/*" hidden />
             <div class="upload-zone-inner">
               <div class="upload-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 16 12 12 8 16"/>
-                  <line x1="12" y1="12" x2="12" y2="21"/>
-                  <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 16 12 12 8 16" />
+                  <line x1="12" y1="12" x2="12" y2="21" />
+                  <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
                 </svg>
               </div>
               <div class="upload-text">
@@ -229,10 +260,11 @@
 
         <!-- Guest notice (non-host) -->
         <div class="guest-notice hidden" id="guest-notice">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="8" x2="12" y2="12"/>
-            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
           Only the host can control playback
         </div>
@@ -240,13 +272,14 @@
         <!-- Default Playlist Section -->
         <div class="default-playlist-section" id="default-playlist-section">
           <div class="playlist-header">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="8" y1="6" x2="21" y2="6"/>
-              <line x1="8" y1="12" x2="21" y2="12"/>
-              <line x1="8" y1="18" x2="21" y2="18"/>
-              <circle cx="3" cy="6" r="1"/>
-              <circle cx="3" cy="12" r="1"/>
-              <circle cx="3" cy="18" r="1"/>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <circle cx="3" cy="6" r="1" />
+              <circle cx="3" cy="12" r="1" />
+              <circle cx="3" cy="18" r="1" />
             </svg>
             <span>Default Songs</span>
           </div>
@@ -263,14 +296,16 @@
         <!-- Tabs Header -->
         <div class="panel-tabs">
           <button class="panel-tab-btn active" id="tab-chat" data-tab="chat-section">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
             Chat
           </button>
           <button class="panel-tab-btn" id="tab-activity" data-tab="activity-section">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
             Activity
           </button>
@@ -280,8 +315,9 @@
         <div class="tab-content active" id="chat-section">
           <div class="chat-messages" id="chat-messages">
             <div class="chat-empty">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                opacity="0.3">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
               <p>No messages yet.<br>Start the conversation!</p>
             </div>
@@ -289,9 +325,10 @@
           <form class="chat-input-form" id="chat-form">
             <input type="text" id="chat-input" placeholder="Type a message..." maxlength="150" autocomplete="off" />
             <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Send Message">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13"/>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
               </svg>
             </button>
           </form>
@@ -300,8 +337,9 @@
         <div class="tab-content" id="activity-section" style="display: none;">
           <div class="activity-feed" id="activity-feed">
             <div class="activity-empty">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                opacity="0.3">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
               </svg>
               <p>Activity will appear here</p>
             </div>
@@ -317,32 +355,41 @@
 
   <!-- ─── Modal: Server State Inspector (College Presentation Panel) ────────── -->
   <div class="modal-overlay" id="inspector-modal" aria-hidden="true">
-    <div class="modal-card" style="max-width: 600px; padding: var(--space-6);" role="dialog" aria-modal="true" aria-labelledby="inspector-modal-title">
+    <div class="modal-card" style="max-width: 600px; padding: var(--space-6);" role="dialog" aria-modal="true"
+      aria-labelledby="inspector-modal-title">
       <button class="modal-close" id="inspector-modal-close" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
-      <div class="modal-icon" style="background:rgba(34, 197, 94, 0.15); color:var(--color-success); border:1px solid rgba(34,197,94,0.25); margin-bottom:12px; width:48px; height:48px;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
-          <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
-          <line x1="6" y1="6" x2="6.01" y2="6"/>
-          <line x1="6" y1="18" x2="6.01" y2="18"/>
+      <div class="modal-icon"
+        style="background:rgba(34, 197, 94, 0.15); color:var(--color-success); border:1px solid rgba(34,197,94,0.25); margin-bottom:12px; width:48px; height:48px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+          <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+          <line x1="6" y1="6" x2="6.01" y2="6" />
+          <line x1="6" y1="18" x2="6.01" y2="18" />
         </svg>
       </div>
       <h2 class="modal-title" id="inspector-modal-title" style="font-size: 1.3rem;">Server In-Memory Inspector</h2>
-      <p class="modal-subtitle" style="margin-bottom:12px;">Live JSON representation of state stored in the Node.js RAM (server/socket/socketHandler.js)</p>
-      
+      <p class="modal-subtitle" style="margin-bottom:12px;">Live JSON representation of state stored in the Node.js RAM
+        (server/socket/socketHandler.js)</p>
+
       <!-- Code view box -->
-      <div class="code-container" style="background:#07070f; border:1px solid var(--color-border); border-radius:var(--radius-md); padding:12px; margin-bottom:16px;">
-        <pre id="inspector-json-view" style="font-family:var(--font-mono); font-size:0.78rem; color:#a5b4fc; max-height:280px; overflow-y:auto; margin:0; line-height:1.4; white-space:pre-wrap; word-break:break-all;">Requesting state...</pre>
+      <div class="code-container"
+        style="background:#07070f; border:1px solid var(--color-border); border-radius:var(--radius-md); padding:12px; margin-bottom:16px;">
+        <pre id="inspector-json-view"
+          style="font-family:var(--font-mono); font-size:0.78rem; color:#a5b4fc; max-height:280px; overflow-y:auto; margin:0; line-height:1.4; white-space:pre-wrap; word-break:break-all;">Requesting state...</pre>
       </div>
 
       <!-- Action buttons -->
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span style="font-size:0.75rem; color:var(--color-text-3); display:inline-flex; align-items:center; gap:4px;">
-          <span style="width:6px; height:6px; background:var(--color-success); border-radius:50%; display:inline-block;"></span>
+          <span
+            style="width:6px; height:6px; background:var(--color-success); border-radius:50%; display:inline-block;"></span>
           File Log: server/logs/room_activity.log
         </span>
         <div style="display:flex; gap:8px;">
@@ -365,4 +412,5 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="js/room.js"></script>
 </body>
+
 </html>

@@ -1,0 +1,664 @@
+/* ============================================================
+   page-loader.css — Page Loading Screen & Transition Styles
+   Beat Sync · Dark glassmorphic theme
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Page Loader — Branded fullscreen loading screen
+   ---------------------------------------------------------- */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  opacity: 1;
+  transition: opacity var(--transition-slow) ease,
+              visibility 0s linear 0s;
+  visibility: visible;
+}
+
+.page-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity var(--transition-slow) ease,
+              visibility 0s linear var(--transition-slow);
+}
+
+/* Centered column layout for all loader elements */
+.page-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+  max-width: 320px;
+}
+
+/* ----------------------------------------------------------
+   Loader Logo — SVG container with scale pulse
+   ---------------------------------------------------------- */
+
+.loader-logo {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.15),
+    rgba(168, 85, 247, 0.15)
+  );
+  box-shadow: var(--shadow-glow);
+  animation: logo-pulse 2s ease-in-out infinite;
+}
+
+.loader-logo svg {
+  width: 40px;
+  height: 40px;
+  fill: var(--color-primary-light);
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.5));
+}
+
+@keyframes logo-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-glow-sm);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-glow),
+                0 0 30px rgba(99, 102, 241, 0.25);
+  }
+}
+
+/* ----------------------------------------------------------
+   Loader Brand Text — Gradient "Beat Sync"
+   ---------------------------------------------------------- */
+
+.loader-brand {
+  font-family: var(--font);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+  user-select: none;
+}
+
+/* ----------------------------------------------------------
+   Loader Bars — 3-bar equalizer animation
+   ---------------------------------------------------------- */
+
+.loader-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: var(--space-2) 0;
+}
+
+.loader-bar {
+  width: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--grad-primary);
+  animation: bar-bounce 1s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.loader-bar:nth-child(1) {
+  height: 12px;
+  animation-delay: 0s;
+}
+
+.loader-bar:nth-child(2) {
+  height: 20px;
+  animation-delay: 0.15s;
+}
+
+.loader-bar:nth-child(3) {
+  height: 16px;
+  animation-delay: 0.3s;
+}
+
+@keyframes bar-bounce {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ----------------------------------------------------------
+   Loader Text — Shimmer effect on "Loading your room..."
+   ---------------------------------------------------------- */
+
+.loader-text {
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-2);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    var(--color-text-3) 0%,
+    var(--color-text) 50%,
+    var(--color-text-3) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 2.4s ease-in-out infinite;
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+/* ----------------------------------------------------------
+   Loader Progress — Thin animated progress bar
+   ---------------------------------------------------------- */
+
+.loader-progress {
+  width: 180px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--grad-primary);
+  width: 0%;
+  transition: width var(--transition-base) ease;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+  animation: progress-indeterminate 1.8s ease-in-out infinite;
+}
+
+/* Indeterminate fallback when JS hasn't set a width */
+.loader-progress-fill[style*="width"] {
+  animation: none;
+}
+
+@keyframes progress-indeterminate {
+  0% {
+    width: 0%;
+    margin-left: 0%;
+  }
+  50% {
+    width: 60%;
+    margin-left: 10%;
+  }
+  100% {
+    width: 0%;
+    margin-left: 100%;
+  }
+}
+
+/* ----------------------------------------------------------
+   Loader Dots — 3 animated dots for "connecting..."
+   ---------------------------------------------------------- */
+
+.loader-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: var(--space-2);
+}
+
+.loader-dots span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  opacity: 0.3;
+  animation: dot-fade 1.2s ease-in-out infinite;
+}
+
+.loader-dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.loader-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot-fade {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ============================================================
+   Page Transition Overlay
+   ============================================================ */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast) ease,
+              visibility 0s linear var(--transition-fast);
+}
+
+.page-transition.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--transition-fast) ease,
+              visibility 0s linear 0s;
+}
+
+/* Gradient background that slides in */
+.page-transition-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-bg) 0%,
+    var(--color-surface) 50%,
+    var(--color-bg) 100%
+  );
+  transform: translateX(100%);
+  will-change: transform;
+}
+
+.page-transition.active .page-transition-bg {
+  animation: slide-cover var(--transition-slow) ease forwards;
+}
+
+/* Expanding circle wipe — clip-path variant */
+.page-transition-circle {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  clip-path: circle(0% at 50% 50%);
+  will-change: clip-path;
+}
+
+.page-transition.active .page-transition-circle {
+  animation: circle-expand 600ms ease-in-out forwards;
+}
+
+/* ----------------------------------------------------------
+   Transition Keyframes
+   ---------------------------------------------------------- */
+
+@keyframes circle-expand {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+  }
+  100% {
+    clip-path: circle(150% at 50% 50%);
+  }
+}
+
+@keyframes slide-cover {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes fade-cover {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Utility — combine with .page-transition-bg for a fade style */
+.page-transition-fade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.page-transition.active .page-transition-fade {
+  animation: fade-cover 800ms ease forwards;
+}
+
+/* ============================================================
+   Skeleton Page Layouts
+   ============================================================ */
+
+/* Shared shimmer effect for all skeleton elements */
+.skeleton-shimmer,
+.skeleton-nav,
+.skeleton-hero,
+.skeleton-player,
+.skeleton-block {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-2) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+/* ----------------------------------------------------------
+   Skeleton Page — Landing
+   ---------------------------------------------------------- */
+
+.skeleton-page-landing {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.skeleton-page-landing .skeleton-nav {
+  height: 64px;
+  margin: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-page-landing .skeleton-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-10) var(--space-6);
+}
+
+.skeleton-page-landing .skeleton-hero-title {
+  width: 50%;
+  max-width: 480px;
+  height: 48px;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-page-landing .skeleton-hero-subtitle {
+  width: 35%;
+  max-width: 320px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-page-landing .skeleton-hero-cta {
+  width: 160px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  margin-top: var(--space-3);
+}
+
+/* ----------------------------------------------------------
+   Skeleton Page — Room
+   ---------------------------------------------------------- */
+
+.skeleton-page-room {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: var(--color-bg);
+  display: grid;
+  grid-template-rows: 64px 1fr auto;
+  grid-template-columns: 1fr 300px;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  overflow: hidden;
+}
+
+.skeleton-page-room .skeleton-nav {
+  grid-column: 1 / -1;
+  height: 100%;
+}
+
+.skeleton-page-room .skeleton-player {
+  grid-column: 1 / 2;
+  min-height: 280px;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-page-room .skeleton-sidebar {
+  grid-column: 2 / 3;
+  grid-row: 2 / 4;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-page-room .skeleton-controls {
+  grid-column: 1 / 2;
+  height: 80px;
+  border-radius: var(--radius-lg);
+}
+
+/* ----------------------------------------------------------
+   Skeleton — Navigation Bar
+   ---------------------------------------------------------- */
+
+.skeleton-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-5);
+}
+
+.skeleton-nav-logo {
+  width: 110px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-nav-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.skeleton-nav-link {
+  width: 64px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+/* ----------------------------------------------------------
+   Skeleton — Hero Section
+   ---------------------------------------------------------- */
+
+.skeleton-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-10) var(--space-6);
+}
+
+/* ----------------------------------------------------------
+   Skeleton — Player
+   ---------------------------------------------------------- */
+
+.skeleton-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.skeleton-player-artwork {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton-player-title {
+  width: 200px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-player-artist {
+  width: 120px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-player-bar {
+  width: 80%;
+  height: 4px;
+  border-radius: var(--radius-full);
+  margin-top: var(--space-3);
+}
+
+/* ----------------------------------------------------------
+   Generic skeleton building blocks
+   ---------------------------------------------------------- */
+
+.skeleton-block {
+  width: 100%;
+  min-height: 20px;
+}
+
+.skeleton-block--sm { height: 14px; }
+.skeleton-block--md { height: 24px; }
+.skeleton-block--lg { height: 40px; }
+.skeleton-block--xl { height: 64px; }
+
+.skeleton-block--round {
+  border-radius: var(--radius-full);
+}
+
+.skeleton-block--circle {
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+/* ----------------------------------------------------------
+   Responsive tweaks
+   ---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .skeleton-page-room {
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px 1fr auto auto;
+  }
+
+  .skeleton-page-room .skeleton-sidebar {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 160px;
+  }
+
+  .loader-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .loader-logo svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .loader-brand {
+    font-size: 1.4rem;
+  }
+
+  .loader-progress {
+    width: 140px;
+  }
+}
+
+/* ----------------------------------------------------------
+   Reduced-motion preferences
+   ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-logo,
+  .loader-bar,
+  .loader-dots span,
+  .loader-text,
+  .loader-progress-fill,
+  .skeleton-shimmer,
+  .skeleton-nav,
+  .skeleton-hero,
+  .skeleton-player,
+  .skeleton-block {
+    animation: none;
+  }
+
+  .loader-bar {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  .loader-dots span {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  .page-transition.active .page-transition-bg,
+  .page-transition.active .page-transition-circle,
+  .page-transition.active .page-transition-fade {
+    animation-duration: 0.01ms;
+  }
+
+  .page-loader {
+    transition-duration: 0.01ms;
+  }
+}

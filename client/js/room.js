@@ -13,9 +13,9 @@
  */
 
 /* ─── URL Params ─────────────────────────────────────────────────────────── */
-const params    = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.search);
 const ROOM_CODE = params.get('room')?.toUpperCase();
-const USERNAME  = params.get('user');
+const USERNAME = params.get('user');
 const IS_HOST_PARAM = params.get('host') === '1';
 
 // Redirect if missing params
@@ -25,65 +25,65 @@ if (!ROOM_CODE || !USERNAME) {
 
 /* ─── State ──────────────────────────────────────────────────────────────── */
 let state = {
-  isHost:        false,
-  mySocketId:    null,
-  hostSocketId:  null,
-  users:         [],
-  currentTrack:  null,
-  isPlaying:     false,
-  isSeeking:     false,
-  isMuted:       false,
-  volume:        0.8,
-  defaultSongs:  [],
+  isHost: false,
+  mySocketId: null,
+  hostSocketId: null,
+  users: [],
+  currentTrack: null,
+  isPlaying: false,
+  isSeeking: false,
+  isMuted: false,
+  volume: 0.8,
+  defaultSongs: [],
 };
 
 /* ─── DOM Refs ────────────────────────────────────────────────────────────── */
-const audio           = document.getElementById('audio-player');
-const playPauseBtn    = document.getElementById('play-pause-btn');
-const iconPlay        = playPauseBtn.querySelector('.icon-play');
-const iconPause       = playPauseBtn.querySelector('.icon-pause');
-const progressFill    = document.getElementById('progress-fill');
-const progressBar     = document.getElementById('progress-bar');
-const progressThumb   = document.getElementById('progress-thumb');
-const timeCurrent     = document.getElementById('time-current');
-const timeTotal       = document.getElementById('time-total');
-const trackName       = document.getElementById('track-name');
-const trackMeta       = document.getElementById('track-meta');
-const usersList       = document.getElementById('users-list');
-const userCount       = document.getElementById('user-count');
-const activityFeed    = document.getElementById('activity-feed');
-const uploadZone      = document.getElementById('upload-zone');
-const uploadInput     = document.getElementById('audio-file-input');
-const uploadSection   = document.getElementById('upload-section');
-const guestNotice     = document.getElementById('guest-notice');
-const uploadProgWrap  = document.getElementById('upload-progress-wrap');
-const uploadProgFill  = document.getElementById('upload-progress-fill');
-const uploadProgText  = document.getElementById('upload-progress-text');
-const restartBtn      = document.getElementById('restart-btn');
-const forwardBtn      = document.getElementById('forward-btn');
-const volumeSlider    = document.getElementById('volume-slider');
-const volValue        = document.getElementById('vol-value');
-const muteBtn         = document.getElementById('mute-btn');
-const iconVolOn       = muteBtn.querySelector('.icon-vol-on');
-const iconVolOff      = muteBtn.querySelector('.icon-vol-off');
-const albumArt        = document.getElementById('album-art');
-const toastContainer  = document.getElementById('toast-container');
-const headerCodeText  = document.getElementById('header-code-text');
-const roomCodeChars   = document.getElementById('room-code-chars');
-const copyCodeBtn     = document.getElementById('copy-code-btn');
-const leaveBtn        = document.getElementById('leave-room-btn');
-const blob1           = document.querySelector('.blob-room-1');
-const blob2           = document.querySelector('.blob-room-2');
-const playBtnPulse    = document.getElementById('play-btn-pulse');
+const audio = document.getElementById('audio-player');
+const playPauseBtn = document.getElementById('play-pause-btn');
+const iconPlay = playPauseBtn.querySelector('.icon-play');
+const iconPause = playPauseBtn.querySelector('.icon-pause');
+const progressFill = document.getElementById('progress-fill');
+const progressBar = document.getElementById('progress-bar');
+const progressThumb = document.getElementById('progress-thumb');
+const timeCurrent = document.getElementById('time-current');
+const timeTotal = document.getElementById('time-total');
+const trackName = document.getElementById('track-name');
+const trackMeta = document.getElementById('track-meta');
+const usersList = document.getElementById('users-list');
+const userCount = document.getElementById('user-count');
+const activityFeed = document.getElementById('activity-feed');
+const uploadZone = document.getElementById('upload-zone');
+const uploadInput = document.getElementById('audio-file-input');
+const uploadSection = document.getElementById('upload-section');
+const guestNotice = document.getElementById('guest-notice');
+const uploadProgWrap = document.getElementById('upload-progress-wrap');
+const uploadProgFill = document.getElementById('upload-progress-fill');
+const uploadProgText = document.getElementById('upload-progress-text');
+const restartBtn = document.getElementById('restart-btn');
+const forwardBtn = document.getElementById('forward-btn');
+const volumeSlider = document.getElementById('volume-slider');
+const volValue = document.getElementById('vol-value');
+const muteBtn = document.getElementById('mute-btn');
+const iconVolOn = muteBtn.querySelector('.icon-vol-on');
+const iconVolOff = muteBtn.querySelector('.icon-vol-off');
+const albumArt = document.getElementById('album-art');
+const toastContainer = document.getElementById('toast-container');
+const headerCodeText = document.getElementById('header-code-text');
+const roomCodeChars = document.getElementById('room-code-chars');
+const copyCodeBtn = document.getElementById('copy-code-btn');
+const leaveBtn = document.getElementById('leave-room-btn');
+const blob1 = document.querySelector('.blob-room-1');
+const blob2 = document.querySelector('.blob-room-2');
+const playBtnPulse = document.getElementById('play-btn-pulse');
 
 // Chat DOM elements
-const chatForm        = document.getElementById('chat-form');
-const chatInput       = document.getElementById('chat-input');
-const chatMessages    = document.getElementById('chat-messages');
-const tabChat         = document.getElementById('tab-chat');
-const tabActivity     = document.getElementById('tab-activity');
+const chatForm = document.getElementById('chat-form');
+const chatInput = document.getElementById('chat-input');
+const chatMessages = document.getElementById('chat-messages');
+const tabChat = document.getElementById('tab-chat');
+const tabActivity = document.getElementById('tab-activity');
 const toggleSidebarBtn = document.getElementById('toggle-sidebar-btn');
-const rightPanel      = document.getElementById('right-panel');
+const rightPanel = document.getElementById('right-panel');
 
 // Default Playlist DOM elements
 const defaultTracksList = document.getElementById('default-tracks-list');
@@ -92,7 +92,7 @@ const defaultTracksList = document.getElementById('default-tracks-list');
 function showToast(message, type = 'info', duration = 3000) {
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
-  const icons = { success:'✓', error:'✕', info:'ℹ', warning:'⚠' };
+  const icons = { success: '✓', error: '✕', info: 'ℹ', warning: '⚠' };
   toast.textContent = `${icons[type] || '•'} ${message}`;
   toastContainer.appendChild(toast);
   setTimeout(() => {
@@ -132,10 +132,10 @@ socket.on('connect_error', (err) => {
 /* ─── Room Joined ─────────────────────────────────────────────────────────── */
 socket.on('room-joined', (data) => {
   console.log('📦 Room state received:', data);
-  state.isHost      = data.isHost;
-  state.mySocketId  = socket.id;
+  state.isHost = data.isHost;
+  state.mySocketId = socket.id;
   state.hostSocketId = data.hostSocketId || (data.isHost ? socket.id : null);
-  state.users       = data.users;
+  state.users = data.users;
 
   updateUI();
   renderUsers(data.users);
@@ -177,7 +177,7 @@ socket.on('new-chat-message', (data) => {
 socket.on('play-sync', ({ currentTime, serverTimestamp }) => {
   if (state.isHost) return;
   const latency = (Date.now() - serverTimestamp) / 1000;
-  const seekTo  = currentTime + latency;
+  const seekTo = currentTime + latency;
   audio.currentTime = seekTo;
   audio.play().catch(console.warn);
   state.isPlaying = true;
@@ -230,9 +230,9 @@ socket.on('sync-response', ({ playbackState, currentTrack, serverTimestamp }) =>
 /* ─── Host Transfer ─────────────────────────────────────────────────────── */
 socket.on('host-transferred', (data) => {
   const becameHost = data.newHostId === socket.id;
-  state.isHost      = becameHost;
+  state.isHost = becameHost;
   state.hostSocketId = data.newHostId;
-  state.users       = data.users;
+  state.users = data.users;
   updateUI();
   renderUsers(data.users);
   if (becameHost) {
@@ -310,7 +310,7 @@ audio.addEventListener('play', () => {
   } else if (audioCtx.state === 'suspended') {
     audioCtx.resume();
   }
-  
+
   if (audio.readyState < 3) {
     albumArt.classList.add('loading');
     albumArt.classList.remove('playing');
@@ -420,7 +420,7 @@ function seekTo(e) {
   if (!audio.duration) return;
   const rect = progressBar.getBoundingClientRect();
   const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-  const time  = ratio * audio.duration;
+  const time = ratio * audio.duration;
   audio.currentTime = time;
   progressFill.style.width = `${ratio * 100}%`;
   timeCurrent.textContent = fmtTime(time);
@@ -431,7 +431,7 @@ progressBar.addEventListener('keydown', (e) => {
   if (!state.isHost || !audio.duration) return;
   let delta = 0;
   if (e.key === 'ArrowRight') delta = 5;
-  if (e.key === 'ArrowLeft')  delta = -5;
+  if (e.key === 'ArrowLeft') delta = -5;
   if (delta) {
     audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + delta));
     socket.emit('seek', { roomCode: ROOM_CODE, currentTime: audio.currentTime });
@@ -442,7 +442,7 @@ progressBar.addEventListener('keydown', (e) => {
 volumeSlider.addEventListener('input', () => {
   const v = parseInt(volumeSlider.value) / 100;
   audio.volume = v;
-  audio.muted  = false;
+  audio.muted = false;
   state.volume = v;
   state.isMuted = false;
   volValue.textContent = `${volumeSlider.value}%`;
@@ -484,7 +484,7 @@ function renderUsers(users) {
 
   usersList.innerHTML = '';
   users.forEach((u, i) => {
-    const isMe   = u.socketId === socket.id;
+    const isMe = u.socketId === socket.id;
     const isHost = u.socketId === state.hostSocketId;
 
     const item = document.createElement('div');
@@ -499,7 +499,7 @@ function renderUsers(users) {
         <div class="user-name">${escapeHtml(u.username)}</div>
         <div class="user-badges">
           ${isHost ? '<span class="badge-host">👑 Host</span>' : ''}
-          ${isMe   ? '<span class="badge-you">You</span>'   : ''}
+          ${isMe ? '<span class="badge-you">You</span>' : ''}
         </div>
       </div>
     `;
@@ -520,10 +520,10 @@ function addActivity(event) {
   }
 
   const icons = {
-    join:  '→',
+    join: '→',
     leave: '←',
-    song:  '♪',
-    host:  '👑',
+    song: '♪',
+    host: '👑',
   };
 
   const item = document.createElement('div');
@@ -550,7 +550,7 @@ function addActivity(event) {
 /* ─── Room Code Display ──────────────────────────────────────────────────── */
 function setupRoomCode(code) {
   headerCodeText.textContent = code;
-  roomCodeChars.textContent  = code;
+  roomCodeChars.textContent = code;
   document.title = `Room ${code} — Beat Sync`;
 }
 
@@ -585,11 +585,11 @@ function generateQR(code) {
   // QRCodeJS library (loaded from js/qrcode.min.js) — creates an img inside the div
   try {
     new QRCode(qrContainer, {
-      text:         joinUrl,
-      width:        140,
-      height:       140,
-      colorDark:    '#000000',
-      colorLight:   '#ffffff',
+      text: joinUrl,
+      width: 140,
+      height: 140,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
       correctLevel: QRCode.CorrectLevel.M,
     });
   } catch (e) {
@@ -663,9 +663,9 @@ async function handleFileUpload(file) {
       const duration = await getAudioDuration(file);
 
       const track = {
-        name:     file.name.replace(/\.[^.]+$/, ''), // strip extension
-        url:      response.url,
-        size:     file.size,
+        name: file.name.replace(/\.[^.]+$/, ''), // strip extension
+        url: response.url,
+        size: file.size,
         duration: duration,
       };
 
@@ -710,8 +710,8 @@ function uploadWithProgress(formData, onProgress) {
 
 function getAudioDuration(file) {
   return new Promise((resolve) => {
-    const url  = URL.createObjectURL(file);
-    const tmp  = new Audio();
+    const url = URL.createObjectURL(file);
+    const tmp = new Audio();
     tmp.preload = 'metadata';
     tmp.onloadedmetadata = () => {
       URL.revokeObjectURL(url);
@@ -742,7 +742,7 @@ function setUploadProgress(pct, text) {
 /* ─── Audio Visualizer (Web Audio API) ──────────────────────────────────── */
 let audioCtx, analyser, sourceNode, animFrameId;
 const visCanvas = document.getElementById('visualizer-canvas');
-const visCtx    = visCanvas.getContext('2d');
+const visCtx = visCanvas.getContext('2d');
 
 /* ─── Waveform state ────────────────────────────────────────────────────── */
 let wavePoints = [];
@@ -751,8 +751,8 @@ const NUM_POINTS = 32;
 function setupVisualizer() {
   if (audioCtx) return;
   try {
-    audioCtx   = new (window.AudioContext || window.webkitAudioContext)();
-    analyser   = audioCtx.createAnalyser();
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
     analyser.fftSize = 256;
     sourceNode = audioCtx.createMediaElementSource(audio);
     sourceNode.connect(analyser);
@@ -769,14 +769,14 @@ function drawVisualizer() {
   const W = visCanvas.offsetWidth;
   const H = visCanvas.offsetHeight;
   if (visCanvas.width !== W || visCanvas.height !== H) {
-    visCanvas.width  = W;
+    visCanvas.width = W;
     visCanvas.height = H;
     wavePoints = [];
   }
 
   const isPlaying = analyser && !audio.paused;
   const bufLen = analyser ? analyser.frequencyBinCount : 128;
-  const data   = new Uint8Array(bufLen);
+  const data = new Uint8Array(bufLen);
   if (isPlaying) {
     analyser.getByteFrequencyData(data);
   }
@@ -791,7 +791,7 @@ function drawVisualizer() {
     if (i < bassBins) bassSum += data[i];
   }
   const normalized = isPlaying ? (sum / bufLen) / 255 : 0;
-  const bassNorm   = isPlaying ? (bassSum / bassBins) / 255 : 0;
+  const bassNorm = isPlaying ? (bassSum / bassBins) / 255 : 0;
 
   // 2. Ambient background light reaction (subtle)
   if (isPlaying) {
@@ -825,14 +825,14 @@ function drawVisualizer() {
     let binVal = 0;
     if (isPlaying) {
       const from = i * step;
-      const to   = Math.min(from + step, bufLen);
+      const to = Math.min(from + step, bufLen);
       for (let b = from; b < to; b++) binVal += data[b];
       binVal /= (to - from);
     }
-    
+
     // Convert bin value to target height (maximum 75% of canvas height)
     const target = (binVal / 255) * H * 0.75;
-    
+
     // Fast rise, slow fall
     if (target > wavePoints[i]) {
       wavePoints[i] = wavePoints[i] * 0.4 + target * 0.6;
@@ -854,20 +854,20 @@ function drawVisualizer() {
 
   waveLayers.forEach(wave => {
     visCtx.beginPath();
-    
+
     // Store calculated coordinates for this wave
     const points = [];
     for (let i = 0; i < NUM_POINTS; i++) {
       const x = i * sliceW;
-      
+
       // Calculate smooth time-based phase modulation
       const phase = time * wave.speed + wave.phase + (i * 0.28);
       const amp = wavePoints[i] * wave.ampMult;
-      
+
       // Anchor left and right edges to baseline
       const edgeFade = Math.sin((i / (NUM_POINTS - 1)) * Math.PI);
       const y = H / 2 + Math.sin(phase) * amp * edgeFade;
-      
+
       points.push({ x, y });
     }
 
@@ -938,7 +938,7 @@ function renderChatHistory(messages) {
   if (!chatMessages) return;
   chatMessages.innerHTML = '';
   chatEmpty = null;
-  
+
   if (!messages || messages.length === 0) {
     chatMessages.innerHTML = `
       <div class="chat-empty">
@@ -951,7 +951,7 @@ function renderChatHistory(messages) {
     chatEmpty = chatMessages.querySelector('.chat-empty');
     return;
   }
-  
+
   messages.forEach(msg => {
     addChatMessage(msg, false);
   });
@@ -960,7 +960,7 @@ function renderChatHistory(messages) {
 
 function addChatMessage(msg, shouldScroll = true) {
   if (!chatMessages) return;
-  
+
   if (chatEmpty) {
     chatEmpty.remove();
     chatEmpty = null;
@@ -1040,8 +1040,8 @@ if (toggleSidebarBtn) {
 document.addEventListener('click', (e) => {
   if (window.innerWidth < 1100 && rightPanel) {
     if (rightPanel.classList.contains('open') &&
-        !rightPanel.contains(e.target) &&
-        (!toggleSidebarBtn || !toggleSidebarBtn.contains(e.target))) {
+      !rightPanel.contains(e.target) &&
+      (!toggleSidebarBtn || !toggleSidebarBtn.contains(e.target))) {
       rightPanel.classList.remove('open');
     }
   }
@@ -1050,11 +1050,11 @@ document.addEventListener('click', (e) => {
 /* ─── Default Playlist Logic ──────────────────────────────────────────────── */
 async function loadDefaultSongs() {
   if (!defaultTracksList) return;
-  
+
   try {
     const res = await fetch('/api/default-songs');
     const data = await res.json();
-    
+
     if (data.success && data.songs) {
       state.defaultSongs = data.songs;
       renderDefaultSongs(data.songs);
@@ -1070,18 +1070,18 @@ async function loadDefaultSongs() {
 function renderDefaultSongs(songs) {
   if (!defaultTracksList) return;
   defaultTracksList.innerHTML = '';
-  
+
   if (songs.length === 0) {
     defaultTracksList.innerHTML = '<div class="playlist-empty">No default tracks available</div>';
     return;
   }
-  
+
   songs.forEach(song => {
     const isActive = state.currentTrack && state.currentTrack.url === song.url;
     const item = document.createElement('div');
     item.className = `playlist-track-item ${isActive ? 'active' : ''}`;
     item.setAttribute('data-url', song.url);
-    
+
     item.innerHTML = `
       <div class="playlist-track-name" title="${escapeHtml(song.name)}">
         ${escapeHtml(song.name)}
@@ -1092,7 +1092,7 @@ function renderDefaultSongs(songs) {
         </svg>
       </div>
     `;
-    
+
     item.addEventListener('click', () => {
       if (state.isHost) {
         loadTrack(song);
@@ -1102,7 +1102,7 @@ function renderDefaultSongs(songs) {
         showToast('Only the host can change tracks', 'warning');
       }
     });
-    
+
     defaultTracksList.appendChild(item);
   });
 }
@@ -1116,17 +1116,17 @@ function formatRelativeTime(ts) {
   const diff = Math.floor((Date.now() - ts) / 1000);
   if (diff < 5) return 'Just now';
   if (diff < 60) return `${diff}s ago`;
-  if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
-  return `${Math.floor(diff/3600)}h ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  return `${Math.floor(diff / 3600)}h ago`;
 }
 
 /* ─── State Inspector Modal Controls (College Presentation) ──────────────── */
-const inspectBtn      = document.getElementById('inspect-state-btn');
-const inspectModal    = document.getElementById('inspector-modal');
-const inspectClose    = document.getElementById('inspector-modal-close');
-const jsonView        = document.getElementById('inspector-json-view');
-const copyJsonBtn     = document.getElementById('inspector-copy-btn');
-const refreshJsonBtn  = document.getElementById('inspector-refresh-btn');
+const inspectBtn = document.getElementById('inspect-state-btn');
+const inspectModal = document.getElementById('inspector-modal');
+const inspectClose = document.getElementById('inspector-modal-close');
+const jsonView = document.getElementById('inspector-json-view');
+const copyJsonBtn = document.getElementById('inspector-copy-btn');
+const refreshJsonBtn = document.getElementById('inspector-refresh-btn');
 
 function openInspector() {
   inspectModal.classList.add('open');
