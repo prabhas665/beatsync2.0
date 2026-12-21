@@ -1,0 +1,524 @@
+/* ============================================================
+   responsive.css — Complete Mobile, Tablet & Accessibility Engine
+   Beat Sync · Fluid Grid, Bottom Bar Navigation & Safe Areas
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. SCREEN READER & ACCESSIBILITY UTILITIES
+   ------------------------------------------------------------ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 9999;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  transition: top 0.2s ease-out;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  top: var(--space-4);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   2. MOBILE BOTTOM NAVIGATION (Room View Mobile Tab Bar)
+   ------------------------------------------------------------ */
+
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: rgba(10, 10, 20, 0.92);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border-top: 1px solid var(--color-border);
+  z-index: 150;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 var(--space-2);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--color-text-3);
+  font-family: var(--font);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+  user-select: none;
+}
+
+.mobile-nav-item svg {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-fast);
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.92);
+}
+
+.mobile-nav-item.active {
+  color: var(--color-primary-light);
+}
+
+.mobile-nav-item.active svg {
+  transform: translateY(-2px);
+  color: var(--color-primary);
+}
+
+.mobile-nav-badge {
+  position: absolute;
+  top: 8px;
+  right: calc(50% - 16px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-2);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px rgba(236, 72, 153, 0.6);
+}
+
+/* ------------------------------------------------------------
+   3. EXTRA SMALL MOBILE BREAKPOINT (max-width: 380px)
+   ------------------------------------------------------------ */
+
+@media (max-width: 380px) {
+  html {
+    font-size: 14px;
+  }
+
+  .nav {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .room-header {
+    padding: 0 var(--space-3);
+  }
+
+  .room-code-badge {
+    padding: 4px 8px;
+  }
+
+  .room-code-value {
+    font-size: 0.85rem;
+  }
+
+  .player-controls {
+    gap: var(--space-3);
+  }
+
+  .play-btn {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* ------------------------------------------------------------
+   4. GENERAL MOBILE BREAKPOINT (max-width: 767px)
+   ------------------------------------------------------------ */
+
+@media (max-width: 767px) {
+  /* Landing adjustments */
+  .hero {
+    padding: 90px var(--space-4) var(--space-8);
+    gap: var(--space-8);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .steps-container {
+    flex-direction: column !important;
+    gap: var(--space-6) !important;
+  }
+
+  .step-connector {
+    width: 2px !important;
+    height: 40px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Room Page Mobile Layout */
+  .room-body {
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100vh;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+  }
+
+  .room-layout {
+    display: flex;
+    flex-direction: column;
+    padding: calc(58px + var(--space-3)) var(--space-3) calc(64px + var(--space-6)) var(--space-3) !important;
+    height: auto !important;
+    gap: var(--space-4);
+  }
+
+  /* Panels visibility on mobile switched via bottom nav or stacked */
+  .panel-left {
+    display: none;
+  }
+
+  .panel-left.mobile-active {
+    display: flex !important;
+    order: 1;
+  }
+
+  .panel-center {
+    display: flex !important;
+    order: 2;
+  }
+
+  .panel-center.mobile-hidden {
+    display: none !important;
+  }
+
+  .panel-right {
+    display: none !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    order: 3;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-left: none !important;
+  }
+
+  .panel-right.mobile-active {
+    display: flex !important;
+  }
+
+  .visualizer-wrap {
+    height: 100px;
+  }
+
+  /* Modal responsive on mobile */
+  .modal-overlay {
+    padding: var(--space-3);
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    max-width: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding: var(--space-6) var(--space-5);
+    transform: translateY(100%);
+  }
+
+  .modal-overlay.open .modal-card {
+    transform: translateY(0);
+  }
+
+  #toggle-sidebar-btn {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   5. TABLET BREAKPOINT (768px - 1099px)
+   ------------------------------------------------------------ */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 110px var(--space-6) var(--space-10);
+  }
+
+  .hero-content {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .steps-container {
+    flex-direction: row !important;
+  }
+
+  .room-layout {
+    grid-template-columns: 260px 1fr !important;
+    grid-template-rows: 1fr !important;
+    height: 100vh;
+    padding: calc(58px + var(--space-4)) var(--space-4) var(--space-4);
+  }
+
+  .panel-left {
+    display: flex !important;
+    order: 1;
+  }
+
+  .panel-center {
+    display: flex !important;
+    order: 2;
+  }
+
+  /* Drawer panel for chat on tablet */
+  .panel-right {
+    position: fixed;
+    top: 58px;
+    right: -340px;
+    width: 320px;
+    height: calc(100vh - 58px);
+    z-index: 150;
+    background: rgba(12, 12, 24, 0.96) !important;
+    backdrop-filter: blur(28px) saturate(1.6) !important;
+    border-left: 1px solid var(--color-border) !important;
+    transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.6);
+    padding: var(--space-4) !important;
+  }
+
+  .panel-right.open {
+    right: 0 !important;
+  }
+
+  #toggle-sidebar-btn {
+    display: inline-flex !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   6. DESKTOP BREAKPOINT (1100px - 1439px)
+   ------------------------------------------------------------ */
+
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .room-layout {
+    grid-template-columns: 240px 1fr 280px !important;
+  }
+
+  #toggle-sidebar-btn {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   7. LARGE SCREEN & ULTRA-WIDE (1440px+)
+   ------------------------------------------------------------ */
+
+@media (min-width: 1440px) {
+  .hero {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: var(--space-6) !important;
+  }
+
+  .room-layout {
+    max-width: 1560px;
+    grid-template-columns: 280px 1fr 340px !important;
+    gap: var(--space-5);
+  }
+
+  .visualizer-wrap {
+    height: 160px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .room-layout {
+    max-width: 1720px;
+  }
+}
+
+/* ------------------------------------------------------------
+   8. ORIENTATION & NOTCH SUPPORT
+   ------------------------------------------------------------ */
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .room-header {
+    height: 48px;
+  }
+
+  .room-layout {
+    padding-top: calc(48px + var(--space-2)) !important;
+  }
+
+  .visualizer-wrap {
+    height: 80px;
+  }
+
+  .album-art-container {
+    margin: var(--space-2) 0 !important;
+  }
+
+  .album-art {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .mobile-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .room-header {
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+    padding-right: max(var(--space-4), env(safe-area-inset-right));
+  }
+}
+
+/* ------------------------------------------------------------
+   9. USER PREFERENCES (Reduced Motion & High Contrast)
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .blob,
+  .music-notes,
+  .mouse-glow,
+  .animate-spin-slow,
+  .animate-spin-record {
+    display: none !important;
+  }
+
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: rgba(255, 255, 255, 0.25);
+    --color-text-2: #c4c4e0;
+    --color-text-3: #8a8ab0;
+  }
+
+  .panel-card,
+  .btn-secondary {
+    border-width: 2px;
+  }
+}
+
+/* ------------------------------------------------------------
+   10. PRINT MEDIA STYLES
+   ------------------------------------------------------------ */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .blob,
+  #particle-canvas,
+  .music-notes,
+  .player-controls,
+  .upload-section,
+  .panel-right,
+  .btn,
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  .room-layout {
+    display: block !important;
+  }
+
+  .room-info-card {
+    border: 2px solid #000000;
+  }
+}
